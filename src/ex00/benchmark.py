@@ -22,8 +22,8 @@ def filter_comprehension(emails):
 
 def main():
     emails = get_emails()
-    time_loop = timeit.timeit(lambda: filter_loop(emails), number=90000000)
-    time_comprehension = timeit.timeit(lambda: filter_comprehension(emails), number=90000000)
+    time_loop = timeit.timeit(lambda: filter_loop(emails), number=90_000_000)
+    time_comprehension = timeit.timeit(lambda: filter_comprehension(emails), number=90_000_000)
     if time_comprehension <= time_loop:
         print('It is better to use a list comprehension')
         min_time, max_time = time_comprehension, time_loop
