@@ -21,7 +21,7 @@ def filter_comprehension(emails):
 
 
 def filter_map(emails):
-    lst = list(map(lambda x: x if x.endswith('@gmail.com') else None, emails))
+    lst = list(map(lambda x: x if '@gmail.com' in x else None, emails))
     return lst
 
 
@@ -30,7 +30,7 @@ def main():
     time_loop = timeit.timeit(lambda: filter_loop(emails), number=90_000_000)
     time_comprehension = timeit.timeit(lambda: filter_comprehension(emails), number=90_000_000)
     time_map = timeit.timeit(lambda: filter_map(emails), number=90_000_000)
-
+   
     time = sorted([time_loop, time_comprehension, time_map])
 
     if  time[0] == time_loop:
@@ -41,6 +41,7 @@ def main():
         print('It is better to use a map')
 
     print(f'{time[0]} vs {time[1]} vs {time[2]}')
+
 
 if __name__ == '__main__':
     main()
