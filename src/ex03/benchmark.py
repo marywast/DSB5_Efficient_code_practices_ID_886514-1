@@ -33,5 +33,6 @@ def main(argv):
     else:
         raise Exception("Неверное название функции")
 
+
 if __name__ == '__main__':
      main(sys.argv[1:])
