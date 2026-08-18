@@ -37,7 +37,7 @@ def measure_time(func, emails, num):
 
 def main(argv):
     if len(argv) != 2:
-        raise Exception("Неверное количество аргументов")
+        sys.exit("Неверное количество аргументов")
     func = argv[0]
     num = int(argv[1])
     emails = get_emails()
@@ -51,7 +51,7 @@ def main(argv):
     elif func == 'filter':
         print(measure_time(filter_filter, emails, num))
     else:
-        raise Exception("Неверное название функции")
+        sys.exit("Неверное название функции")
 
 
 if __name__ == '__main__':

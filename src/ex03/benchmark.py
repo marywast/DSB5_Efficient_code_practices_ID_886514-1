@@ -21,7 +21,7 @@ def measure_time(func, n, num_calls):
 
 def main(argv):
     if len(argv) != 3:
-        raise Exception("Неверное количество аргументов")
+        sys.exit("Неверное количество аргументов")
     func = argv[0]
     num_calls = int(argv[1])
     n = int(argv[2])
@@ -31,7 +31,7 @@ def main(argv):
     elif func == 'reduce':
         print(measure_time(to_sum_reduce, n, num_calls))
     else:
-        raise Exception("Неверное название функции")
+        sys.exit("Неверное название функции")
 
 
 if __name__ == '__main__':
