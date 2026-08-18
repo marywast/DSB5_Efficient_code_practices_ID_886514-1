@@ -12,14 +12,17 @@ def read_file(filename):
 
 
 def main(filename):
-    if len(sys.argv) != 2:
-        raise Exception("Usage: python3 ordinary.py <filename>")
+    if len(filename) != 1:
+        sys.exit("Usage: python3 ordinary.py <filename>")
 
     start_usage = resource.getrusage(resource.RUSAGE_SELF)
-    lines = read_file(filename)
-
-    for line in lines:
-        pass
+    try:
+        lines = read_file(filename[0])
+        for line in lines:
+            pass
+    except Exception as e:
+        print(e)
+        sys.exit(1)
 
     end_usage = resource.getrusage(resource.RUSAGE_SELF)
 
@@ -35,4 +38,4 @@ def main(filename):
 
 
 if __name__ == '__main__':
-     main(sys.argv[1])
+     main(sys.argv[1:])
